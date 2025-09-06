@@ -1,0 +1,31 @@
+.back-to-top {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  z-index: 1500;
+  background-color: $color-default-white;
+  color: white;
+  border: 1px solid $color-whites-smoke;
+  border-radius: 50%;
+  width: 60px;
+  height: 60px;
+  font-size: 24px;
+  cursor: pointer;
+  transition: background-color $tr-default;
+
+  &::before {
+    content: "";
+    @include icons-mask($color-base-primary, url("/__spritemap#sprite-arrow-top-view"));
+    display: block;
+    width: 24px;
+    height: 24px;
+    transition: background-color $tr-default;
+  }
+
+  @include hover-focus-active {
+    background-color: $color-whisper;
+  }
+}

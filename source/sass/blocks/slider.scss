@@ -1,0 +1,75 @@
+.slider {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+}
+
+.slider__wrapper {
+  @include vp-920 {
+    display: flex;
+    transition: transform 0.3s ease;
+    will-change: transform;
+    width: 100%;
+    touch-action: pan-y;
+  }
+}
+
+.slider__wrapper.is-dragging {
+
+  a,
+  img {
+    pointer-events: none;
+    user-select: none;
+  }
+}
+
+.slider__slide {
+  @include vp-920 {
+    flex: 0 0 100%;
+    width: 100%;
+    height: 100%;
+    user-select: none;
+  }
+}
+
+.slider__pagination {
+  @include vp-920 {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 20;
+    display: flex;
+    justify-content: center;
+    padding: 7px;
+    gap: 7px;
+    width: max-content;
+    min-height: 20px;
+    border-radius: 10px;
+    background-color: $color-default-white;
+  }
+}
+
+.slider__pagination-btn {
+  @include vp-920 {
+    display: block;
+    padding: 0;
+    margin: 0;
+    flex-shrink: 0;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    border: 1px solid $color-nobel;
+    background-color: $color-transparent;
+    cursor: pointer;
+    transition: background-color $tr-default;
+  }
+}
+
+.slider__pagination-btn.is-active {
+  @include vp-920 {
+    background-color: $color-base-secondary;
+    border-color: $color-base-secondary;
+    box-shadow: 0 0 0 1px $color-base-secondary;
+  }
+}

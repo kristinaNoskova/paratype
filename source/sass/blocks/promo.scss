@@ -1,0 +1,154 @@
+.promo {
+  padding-bottom: 28px;
+
+  @include vp-920 {
+    padding-bottom: 19px;
+  }
+
+  .container {
+    @include vp-920 {
+      margin-inline: max(9px, (100% - 1580px) / 2);
+    }
+  }
+
+  .card-fonts {
+    padding: 0 19px;
+
+    @include vp-920 {
+      padding: 0;
+    }
+  }
+}
+
+.promo__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 0 20px;
+  margin-bottom: 19px;
+
+  @include vp-920 {
+    padding: 0;
+    border-radius: 10px;
+    border: 1px solid $color-whites-smoke;
+  }
+}
+
+.promo__header-dropdown {
+  @include vp-920 {
+    flex-grow: 1;
+  }
+}
+
+.promo__layout {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  flex-shrink: 0;
+  max-width: 150px;
+  gap: 21px;
+  padding-top: size(38px);
+
+  @include vp-1600 {
+    padding-top: 38px;
+  }
+
+  @include vp-920 {
+    gap: 19px;
+    padding: 14px 20px 11px 20px;
+  }
+}
+
+.promo__layout-item {
+  display: flex;
+}
+
+.promo__layout-button {
+  position: relative;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    display: block;
+    transition: background-color $tr-default;
+  }
+
+  &--tile::before {
+    @include icons-mask($color-base-primary, url("/__spritemap#sprite-icon-tile-view"));
+  }
+
+  &--list::before {
+    @include icons-mask($color-base-primary, url("/__spritemap#sprite-icon-list-view"));
+  }
+
+  @include vp-920 {
+    width: 20px;
+    height: 20px;
+  }
+
+  @include hover-focus-active {
+    &::before {
+      background-color: $color-base-secondary;
+    }
+  }
+}
+
+.promo__layout-button.is-active {
+  &::before {
+    background-color: $color-base-secondary;
+  }
+}
+
+.promo__cards {
+  @include vp-921 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px 10px;
+    margin-bottom: 30px;
+  }
+
+  @include vp-920 {
+    margin-bottom: 20px;
+  }
+
+  .slider__slide {
+    margin: 0;
+  }
+
+  .slider__pagination {
+    display: none;
+
+    @include vp-920 {
+      display: flex;
+      padding: 7px;
+      bottom: 11px;
+    }
+  }
+
+  .slider__pagination-btn {
+    width: 5px;
+    height: 5px;
+  }
+}
+
+.promo__cards-card {
+  @include vp-920 {
+    border-radius: 12px;
+    border: 1px solid $color-whisper;
+    border-bottom: none;
+  }
+
+  &:first-child {
+    grid-column: 1 / -1;
+  }
+
+  &:not(:last-child) {
+    @include vp-920 {
+      margin-bottom: 9px;
+    }
+  }
+}

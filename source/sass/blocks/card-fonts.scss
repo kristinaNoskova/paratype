@@ -1,0 +1,102 @@
+.card-fonts {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 20px;
+  overflow-x: auto;
+  width: 100%;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  @include vp-767 {
+    gap: 10px;
+  }
+}
+
+.card-fonts__item {
+  position: relative;
+  width: 175px;
+  flex-shrink: 0;
+
+  @include vp-767 {
+    width: 105px;
+  }
+
+  .card-fonts__count:not(.new-badge) {
+    height: auto;
+    padding-top: 8px;
+    margin-bottom: 4px;
+  }
+
+  .card-fonts__badge {
+    transition: color $tr-default, background-color $tr-default;
+
+    @include vp-767 {
+      width: 20px;
+      height: 20px;
+      font-size: 10px;
+      letter-spacing: 0.1px;
+    }
+  }
+}
+
+.card-fonts__link {
+  border-radius: 10px;
+  padding: 10px 21px 30px 21px;
+  background-color: $color-whisper;
+  transition: color $tr-default, background-color $tr-default;
+
+  @include vp-767 {
+    padding: 18px 10px 16px;
+  }
+
+  @include hover-focus-active {
+    background-color: $color-base-secondary;
+    color: $color-default-white;
+    outline: none;
+
+    .card-fonts__badge {
+      background-color: $color-default-white;
+      color: $color-base-secondary;
+    }
+  }
+}
+
+.card-fonts .grid__center {
+  align-self: stretch;
+  flex-grow: 1;
+  margin-bottom: 19px;
+
+  @include vp-767 {
+    margin-bottom: 5px;
+  }
+}
+
+.card-fonts__icon {
+  display: block;
+  max-width: 100%;
+  max-height: 96px;
+
+  svg {
+    @include vp-767 {
+      width: 100%;
+      height: 100%;
+    }
+  }
+}
+
+.card-fonts .card-fonts__descr {
+  @include vp-767 {
+    font-size: 12px;
+    letter-spacing: 0.12px;
+  }
+}
+
+.card-fonts .card-fonts__count {
+  @include vp-767 {
+    display: none;
+  }
+}

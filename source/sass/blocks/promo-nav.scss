@@ -1,0 +1,54 @@
+.promo-nav {
+  display: flex;
+  width: max-content;
+  max-width: 80%;
+  flex-wrap: wrap;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: normal;
+  text-transform: uppercase;
+  border-left: 1px solid $color-whites-smoke;
+
+  @include vp-920 {
+    border: none;
+    width: 100%;
+    max-width: none;
+  }
+}
+
+.promo-nav__item {
+  border: 1px solid $color-whites-smoke;
+  border-left: none;
+
+  @include vp-920 {
+    border: none;
+  }
+}
+
+.promo-nav__link {
+  padding: size(15px);
+  width: size(159px);
+  min-height: size(79px);
+  font-size: size(14px);
+
+  @include vp-1600 {
+    width: 159px;
+    padding: 15px;
+    min-height: 79px;
+    font-size: 14px;
+  }
+
+  @include vp-920 {
+    padding: 0;
+    width: auto;
+    min-height: auto;
+  }
+}
+
+.promo-nav__link.is-active {
+  @include vp-920 {
+    display: flex;
+    justify-content: flex-start;
+    pointer-events: auto;
+  }
+}

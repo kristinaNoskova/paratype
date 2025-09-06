@@ -1,0 +1,123 @@
+.accent-link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: auto;
+  color: $color-base-primary;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 60px;
+    background-color: $color-base-secondary;
+    opacity: 0;
+    transform: scale(0.6);
+    transition: opacity 0.1s linear 0.15s, transform 0.1s linear 0.15s;
+    z-index: 10;
+  }
+
+  @include focus {
+    outline: none;
+
+    &::before {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .accent-link__text {
+      color: $color-default-white;
+    }
+
+    .accent-link__dots {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .accent-link__dot {
+      opacity: 1;
+    }
+  }
+
+  @include vp-920 {
+    &::before {
+      content: none;
+    }
+
+    .accent-link__dots {
+      display: none;
+    }
+
+    &.is-active {
+      color: $color-base-primary;
+    }
+  }
+}
+
+.accent-link__dots {
+  position: absolute;
+  inset: 0;
+  display: block;
+  opacity: 0;
+  transform: scale(0.9);
+  transition: opacity 0.1s linear 0.15s, transform 0.1s linear 0.15s;
+  z-index: 15;
+}
+
+.accent-link__dot {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background-color: $color-base-primary;
+
+  &:nth-child(1) {
+    top: 0;
+    left: 0;
+  }
+
+  &:nth-child(2) {
+    top: 0;
+    right: 0;
+  }
+
+  &:nth-child(3) {
+    bottom: 0;
+    right: 0;
+  }
+
+  &:nth-child(4) {
+    bottom: 0;
+    left: 0;
+  }
+}
+
+.accent-link__text {
+  position: relative;
+  z-index: 20;
+  overflow-wrap: break-word;
+  max-width: 90%;
+  transition: color $duration linear;
+}
+
+.accent-link.is-active {
+  @include vp-921 {
+    &::before {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .accent-link__text {
+      color: $color-default-white;
+    }
+
+    .accent-link__dots {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .accent-link__dot {
+      opacity: 1;
+    }
+  }
+}

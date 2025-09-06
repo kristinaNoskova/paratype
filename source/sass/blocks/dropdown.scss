@@ -1,0 +1,94 @@
+  .dropdown {
+    position: relative;
+    width: 100%;
+
+    @include vp-920 {
+      border-right: 1px solid $color-whites-smoke;
+    }
+  }
+
+  .dropdown__toggle {
+    display: none;
+    border-top-left-radius: 10px;
+    border-bottom-left-radius: 10px;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 17px 19px 16px 19px;
+    border: none;
+    background-color: $color-default-white;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: normal;
+    text-transform: uppercase;
+    cursor: pointer;
+
+    @include vp-920 {
+      display: flex;
+    }
+
+    &::after {
+      content: "";
+      @include icons-mask($color-base-primary, url("/__spritemap#sprite-arrow-view"));
+      display: block;
+      width: 8px;
+      height: 6px;
+      flex-shrink: 0;
+      transition: transform $tr-default;
+    }
+
+    @include hover-focus-active {
+      outline: none;
+      outline: 1px solid $color-nobel;
+    }
+  }
+
+  .dropdown__list {
+    @include vp-920 {
+      position: absolute;
+      display: block;
+      left: 0;
+      max-height: 350px;
+      visibility: hidden;
+      pointer-events: none;
+      transform: scaleY(0) translateY(7px);
+      top: 100%;
+      right: 0;
+      opacity: 0;
+      transform-origin: top;
+      background-color: $color-default-white;
+      border-radius: 12px;
+      border: 1px solid $color-whites-smoke;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.08);
+      z-index: 200;
+      overflow-y: auto;
+      transition: transform $tr-default, visibility $tr-default, opacity $tr-default 0.1s;
+    }
+  }
+
+  .dropdown.is-open {
+    .dropdown__list {
+      @include vp-920 {
+        visibility: visible;
+        pointer-events: auto;
+        transform: scaleY(1) translateY(7px);
+        opacity: 1;
+        transition: transform $tr-default, opacity $tr-default;
+      }
+    }
+
+    .dropdown__toggle::after {
+      transform: rotate(-180deg);
+    }
+  }
+
+  .dropdown__item a {
+    @include vp-920 {
+      display: block;
+      padding: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: normal;
+      text-transform: uppercase;
+    }
+  }

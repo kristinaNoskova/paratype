@@ -1,0 +1,49 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+html {
+  height: 100%;
+  scroll-behavior: smooth;
+  font-size: size-desktop($fz-default);
+
+  @include vp-1600 {
+    font-size: 14px;
+  }
+
+  @include vp-920 {
+    font-size: size(14px);
+  }
+
+  @include vp-390 {
+    font-size: 12px;
+  }
+}
+
+.page-body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  margin: 0;
+  min-width: 390px;
+  font-family: "Pragmatica", "Arial", sans-serif;
+  font-style: normal;
+  font-weight: 500;
+  line-height: normal;
+  text-transform: uppercase;
+  color: $color-base-primary;
+  background-color: $color-default-white;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.main {
+  flex-grow: 1;
+}

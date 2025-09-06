@@ -1,0 +1,185 @@
+.toggle-theme {
+  position: relative;
+  display: inline-block;
+
+  @include vp-920 {
+    margin-right: 0;
+    width: 100%;
+    max-width: 350px;
+    overflow: hidden;
+  }
+}
+
+.toggle-theme__check {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  border-radius: 30px;
+  cursor: pointer;
+  z-index: 30;
+
+  @include hover-focus {
+    &~.toggle-theme__box {
+      background-color: darken($color-whites-smoke, 10%);
+    }
+  }
+}
+
+.toggle-theme__box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: size(40px);
+  width: size(80px);
+  background: $color-whites-smoke;
+  border-radius: 30px;
+  user-select: none;
+  transition: background-color $tr-default, color $tr-default, box-shadow $tr-default;
+
+  @include vp-1600 {
+    height: 40px;
+    width: 80px;
+  }
+
+  @include vp-920 {
+    width: 100%;
+    height: 40px;
+    gap: 7px;
+  }
+}
+
+.toggle-theme__box-wrap {
+  @include vp-920 {
+    position: relative;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    font-size: 12px;
+    column-gap: 9px;
+    width: 50%;
+    padding: 10px 21px 10px 10px;
+  }
+}
+
+.toggle-theme__icon {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: size(40px);
+  height: size(40px);
+  z-index: 1;
+  transition: color $duration $easing;
+
+  &::before {
+    content: "";
+    display: block;
+    width: size(24px);
+    height: size(24px);
+    transition: background-color $duration $easing;
+
+    @include vp-1600 {
+      width: 24px;
+      height: 24px;
+    }
+
+    @include vp-920 {
+      width: 20px;
+      height: 19px;
+    }
+  }
+
+  @include vp-1600 {
+    width: 40px;
+    height: 40px;
+  }
+
+  @include vp-920 {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+.toggle-theme__icon.sun {
+  &::before {
+    @include icons-mask($color-default-white, url("/__spritemap#sprite-sun-view"));
+  }
+}
+
+.toggle-theme__icon.moon {
+  &::before {
+    @include icons-mask($color-base-primary, url("/__spritemap#sprite-moon-view"));
+  }
+}
+
+.toggle-theme__slider {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: size(40px);
+  height: size(40px);
+  background: $color-base-secondary;
+  border-radius: 50%;
+  transition: left $duration cubic-bezier(.4, 0, .2, 1),
+    background-color $duration $easing;
+
+  @include vp-1600 {
+    width: 40px;
+    height: 40px;
+  }
+
+  @include vp-920 {
+    height: 40px;
+    width: 50%;
+    border-radius: 30px;
+  }
+}
+
+.toggle-theme__check:checked~.toggle-theme__slider {
+  left: calc(100% - size(40px));
+  background-color: $color-base-secondary;
+
+  @include vp-1600 {
+    left: calc(100% - 40px);
+  }
+
+  @include vp-920 {
+    left: calc(100% - 50%);
+  }
+}
+
+.toggle-theme__check:not(:checked)~.toggle-theme__box .sun::before {
+  background-color: $color-default-white;
+}
+
+.toggle-theme__check:not(:checked)~.toggle-theme__box .toggle-theme__text.sun {
+  color: $color-default-white;
+}
+
+.toggle-theme__check:checked~.toggle-theme__box .sun::before {
+  background-color: $color-nobel;
+}
+
+.toggle-theme__check:checked~.toggle-theme__box {
+  background-color: $color-whites-smoke;
+}
+
+.toggle-theme__check:checked~.toggle-theme__box .moon::before {
+  background-color: $color-default-white;
+}
+
+.toggle-theme__check:checked~.toggle-theme__box .toggle-theme__text.moon {
+  color: $color-default-white;
+}
+
+.toggle-theme__text {
+  display: none;
+
+  @include vp-920 {
+    display: inline-block;
+    font-weight: 600;
+    margin-left: 4px;
+    transition: color $duration $easing;
+  }
+}

@@ -1,0 +1,234 @@
+.toolbar {
+  display: flex;
+  align-self: stretch;
+
+  &----bottom {
+    display: flex;
+
+    @include vp-920 {
+      display: none;
+    }
+  }
+}
+
+.toolbar.header__toolbar {
+  @include vp-920 {
+    width: 100%;
+  }
+}
+
+.toolbar__item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 200px;
+  column-gap: 15px;
+  padding: size(18px) size(10px) size(18px) size(22px);
+  transition: background-color $tr-default, color $tr-default;
+
+  @include vp-1600 {
+    padding: 18px 10px 18px 22px;
+  }
+
+  @include vp-920 {
+    padding: 0;
+    flex-grow: 1;
+    height: 61px;
+  }
+
+  &--favorites {
+    .toolbar__item-icon::before {
+      @include icons-mask($color-base-primary, url("/__spritemap#sprite-favorit-view"));
+    }
+
+    .toolbar__item-value {
+      min-width: 25px;
+      max-width: 50px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+  }
+
+  &--cart {
+    .toolbar__item-icon::before {
+      @include icons-mask($color-base-primary, url("/__spritemap#sprite-cart-view"));
+    }
+
+    .toolbar__item-value {
+      min-width: 25px;
+      max-width: 50px;
+      white-space: nowrap;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+  }
+
+  &--account {
+    padding-right: 0;
+
+    .toolbar__item-icon::before {
+      @include icons-mask($color-base-primary, url("/__spritemap#sprite-account-view"));
+    }
+
+    .toolbar__item-value {
+      margin-left: 2px;
+      width: auto;
+      font-size: size(12px);
+
+      @include vp-1600 {
+        font-size: 12px;
+      }
+    }
+  }
+
+  &--search {
+    padding: 18px 0 18px 36px;
+    border: none;
+    border-left: 1px solid $color-whites-smoke;
+
+    .toolbar__item-icon::before {
+      @include icons-mask($color-base-primary, url("/__spritemap#sprite-search-view"));
+    }
+
+    @include vp-920 {
+      padding: 0;
+      border: none;
+      border-right: 1px solid $color-whites-smoke;
+    }
+  }
+
+  .toolbar__item-icon::before {
+    transition: background-color $tr-default;
+  }
+
+  @include hover-focus {
+    color: $color-base-secondary;
+    outline: none;
+
+    .toolbar__item-icon::before {
+      background-color: $color-base-secondary;
+    }
+  }
+
+  @include active {
+    color: $color-base-secondary;
+
+    .toolbar__item-icon::before {
+      background-color: $color-base-secondary;
+    }
+  }
+}
+
+.toolbar__item-icon::before {
+  content: "";
+  display: block;
+  width: size(24px);
+  height: size(24px);
+  transition: background-color $tr-default;
+
+  @include vp-1600 {
+    width: 24px;
+    height: 24px;
+  }
+
+  @include vp-920 {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+.toolbar__item-value {
+  // width: size(25px);
+  font-weight: 600;
+
+  @include vp-1600 {
+    // width: 25px;
+  }
+
+  @include vp-920 {
+    // width: 25px;
+    display: none;
+  }
+}
+
+.toolbar__item--toggle-menu {
+  display: none;
+
+  @include vp-920 {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    transition: background-color $tr-default;
+  }
+}
+
+.toolbar__toggle-menu-lines {
+  position: relative;
+  width: 20px;
+  height: 20px;
+  transition: transform $tr-default;
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    display: block;
+    height: 2px;
+    left: 0;
+    width: 100%;
+    background-color: $color-base-primary;
+    transform-origin: center;
+    transition: transform $tr-default, top $tr-default;
+  }
+
+  &::before {
+    top: 2px;
+  }
+
+  &::after {
+    bottom: 2px;
+  }
+}
+
+.toolbar__item--toggle-menu.is-open {
+  background-color: $color-base-secondary;
+}
+
+.toolbar__item--toggle-menu.is-open .toolbar__toggle-menu-lines {
+  &::before {
+    transform: translateY(-50%) rotate(45deg);
+    top: 50%;
+    background-color: $color-smoke;
+    transition: transform $tr-default, opacity $tr-default;
+  }
+
+  &::after {
+    transform: translateY(-50%) rotate(-45deg);
+    top: 50%;
+    background-color: $color-smoke;
+    transition: transform $tr-default, opacity $tr-default;
+  }
+}
+
+.toolbar__toggle-menu-line {
+  position: absolute;
+  display: block;
+  height: 2px;
+  width: 100%;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%) scaleX(1);
+  transform-origin: left;
+  background-color: $color-base-primary;
+  transition: transform $tr-default, opacity $tr-default;
+}
+
+.toolbar__item--toggle-menu.is-open .toolbar__toggle-menu-line {
+  transform: translateY(-50%) scaleX(0);
+  opacity: 0;
+  background-color: $color-smoke;
+  transition: opacity $tr-default, transform $tr-default;
+}

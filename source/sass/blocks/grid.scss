@@ -1,0 +1,35 @@
+.grid {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 100%;
+  height: 100%;
+
+  .grid__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .grid__center,
+  .grid__bottom {
+    align-self: center;
+  }
+
+  .grid__top-item {
+    max-width: 60%;
+    overflow-wrap: break-word;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: normal;
+    letter-spacing: 0.12px;
+  }
+
+  .grid__bottom-item {
+    font-size: 14px;
+    font-weight: 500;
+    line-height: normal;
+    letter-spacing: 0.14px;
+    text-transform: none;
+  }
+}

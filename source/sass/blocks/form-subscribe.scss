@@ -1,0 +1,122 @@
+.form-subscribe {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 150px;
+
+  @include vp-920 {
+    margin-bottom: 60px;
+  }
+
+  form {
+    @include vp-920 {
+      width: 100%;
+    }
+  }
+
+  label {
+    display: block;
+    margin-bottom: 15px;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: normal;
+    letter-spacing: 0.14px;
+    text-transform: none;
+    color: $color-nobel;
+
+    @include vp-920 {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      margin: -1px;
+      border: 0;
+      padding: 0;
+      white-space: nowrap;
+      clip-path: inset(100%);
+      clip: rect(0 0 0 0);
+      overflow: hidden;
+    }
+  }
+
+  .form-subscribe__wrap {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+
+    @include vp-920 {
+      flex-direction: column;
+      row-gap: 9px;
+    }
+  }
+
+  input {
+    padding: 20px;
+    width: 565px;
+    height: 60px;
+    font-family: "Pragmatica", Arial, sans-serif;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: normal;
+    text-transform: uppercase;
+    color: $color-base-primary;
+    background-color: $color-whites-smoke;
+    border: 1px solid $color-whites-smoke;
+    border-radius: 10px;
+    transition: border-color $tr-default;
+
+    &::placeholder {
+      color: $color-nobel;
+    }
+
+    @include hover-focus {
+      outline: none;
+      border-color: $color-nobel;
+    }
+
+    @include vp-920 {
+      width: 100%;
+      height: 50px;
+    }
+  }
+
+  button {
+    min-width: 175px;
+    max-width: 300px;
+    padding: 10px;
+    align-self: stretch;
+    font-family: "Pragmatica", Arial, sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: normal;
+    text-transform: uppercase;
+    background-color: $color-base-secondary;
+    border-radius: 30px;
+    color: $color-default-white;
+    pointer-events: auto;
+    border: none;
+    cursor: pointer;
+    transition: background-color $tr-default, color $tr-default;
+
+    @include hover-focus-active {
+      background-color: $color-cinnabar;
+    }
+
+    &:disabled {
+      cursor: default;
+      pointer-events: none;
+      background-color: $color-whisper;
+      color: $color-nobel;
+    }
+
+    @include vp-920 {
+      align-self: center;
+      width: 160px;
+      padding: 17px 20px 15px;
+    }
+  }
+}
+
+.form-subscribe__wrap.is-error input,
+.form-subscribe__wrap.is-error input:focus-visible {
+  border-color: $color-base-secondary;
+}

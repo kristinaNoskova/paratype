@@ -1,0 +1,40 @@
+// Colors
+// ---------------------------------
+
+// Default
+// ---------------------------------
+$color-default-white: #ffffff;
+$color-default-black: #000000;
+$color-transparent: rgba(0, 0, 0, 0);
+
+// Project palette
+// ---------------------------------
+$color-base-background: #fff;
+$color-base-primary: #202020;
+$color-base-secondary: #FF4B41;
+$color-cinnabar: #E9473E;
+$color-whites-smoke: #F0F0F0;
+$color-nobel: #999999;
+$color-smoke: #F8F8F8;
+$color-whisper: #EBEBEB;
+
+// Typography
+// ---------------------------------
+$fz-default: 14px;
+
+// Viewports
+// ---------------------------------
+$vp-390: 390px;
+$vp-768: 768px;
+$vp-920: 920px;
+$vp-1024: 1024px;
+$vp-1280: 1280px;
+$vp-1440: 1440px;
+$vp-1600: 1600px;
+$vp-1920: 1920px;
+
+// Animation
+// ---------------------------------
+$duration: 0.3s;
+$easing: ease-in-out;
+$tr-default: $duration $easing;

@@ -1,0 +1,91 @@
+.copy {
+  display: flex;
+  justify-content: space-between;
+
+  @include vp-920 {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+  }
+}
+
+.copy__wrapper {
+  display: flex;
+  align-items: flex-end;
+  column-gap: 50px;
+  min-height: 43px;
+
+  @include vp-920 {
+    display: block;
+    max-width: 200px;
+    min-width: 0;
+  }
+}
+
+.copy__social {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 6px;
+  flex-shrink: 0;
+  padding-bottom: 3px;
+
+  @include vp-920 {
+    order: -1;
+    padding-bottom: 0;
+    margin-bottom: 20px;
+  }
+}
+
+.copy__social-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: $color-base-primary;
+  transition: background-color $tr-default;
+
+  &::before {
+    content: "";
+    width: 22px;
+    height: 15px;
+  }
+
+
+  &--tg::before {
+    @include icons-mask($color-whites-smoke, url("/__spritemap#sprite-tg-view"))
+  }
+
+  &--vk::before {
+    @include icons-mask($color-whites-smoke, url("/__spritemap#sprite-vk-view"))
+  }
+
+  @include hover-focus {
+    background-color: $color-base-secondary;
+  }
+}
+
+.copy__text {
+  font-size: 12px;
+  font-weight: 500;
+  line-height: normal;
+  letter-spacing: 0.12px;
+  text-transform: none;
+  color: $color-nobel;
+}
+
+.copy__text--design {
+  display: block;
+  transition: color $tr-default;
+
+  @include vp-920 {
+    margin-top: 17px;
+  }
+
+  @include hover-focus {
+    color: $color-base-secondary;
+  }
+}

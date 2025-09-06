@@ -1,0 +1,17 @@
+.button {
+  font: inherit;
+  color: inherit;
+  background-color: $color-default-white;
+  border: none;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button--primary {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: normal;
+  text-transform: uppercase;
+  background-color: $color-base-secondary;
+  color: $color-default-white;
+}
